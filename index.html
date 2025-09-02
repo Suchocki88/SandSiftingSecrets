@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sand Sifting Secrets - Standards Alignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #92400e 0%, #d97706 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #92400e;
+        }
+        
+        .activity-title {
+            color: #92400e;
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #d97706;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+        
+        .selector-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(145deg, #fef3c7, #fed7aa);
+            border-radius: 12px;
+            border-left: 5px solid #92400e;
+        }
+        
+        .selector-label {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .state-selector {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .state-selector:hover {
+            border-color: #92400e;
+            box-shadow: 0 2px 8px rgba(146, 64, 14, 0.2);
+        }
+        
+        .state-selector:focus {
+            outline: none;
+            border-color: #92400e;
+            box-shadow: 0 0 0 3px rgba(146, 64, 14, 0.1);
+        }
+        
+        .standards-display {
+            margin-top: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            min-height: 200px;
+        }
+        
+        .standards-title {
+            color: #92400e;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #92400e;
+        }
+        
+        .standard-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #d97706;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #d97706;
+            font-size: 1.05em;
+            margin-bottom: 8px;
+        }
+        
+        .standard-description {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .activity-connection {
+            font-style: italic;
+            color: #92400e;
+            background: #fef3c7;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #d97706;
+            font-style: italic;
+            padding: 40px;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+            border-radius: 8px;
+            border-left: 4px solid #d97706;
+            font-size: 0.95em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="activity-title">Sand Sifting Secrets</h1>
+            <p class="subtitle">Discovering Sediment Sorting Principles</p>
+        </div>
+        
+        <div class="selector-section">
+            <label for="stateSelector" class="selector-label">Select Your State/Region Standards:</label>
+            <select id="stateSelector" class="state-selector">
+                <option value="">Choose your state or region...</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="california">California</option>
+                <option value="texas">Texas (TEKS)</option>
+                <option value="florida">Florida</option>
+                <option value="new_york">New York</option>
+                <option value="pennsylvania">Pennsylvania</option>
+                <option value="illinois">Illinois</option>
+                <option value="ohio">Ohio</option>
+                <option value="georgia">Georgia</option>
+                <option value="north_carolina">North Carolina</option>
+                <option value="michigan">Michigan</option>
+            </select>
+        </div>
+        
+        <div id="standardsDisplay" class="standards-display">
+            <div class="loading">Select a state or region above to view aligned standards</div>
+        </div>
+        
+        <div class="footer-note">
+            <strong>Note:</strong> This activity combines hands-on sediment sorting experiments with geological storytelling, connecting laboratory observations to Earth's surface processes operating over millions of years.
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                standards: [
+                    {
+                        code: "MS-ESS2-1",
+                        description: "Develop a model to describe the cycling of Earth's materials and the flow of energy that drives this process.",
+                        connection: "Students model sediment transport and sorting processes, demonstrating how water energy drives the cycling of weathered rock materials from mountains to ocean basins."
+                    },
+                    {
+                        code: "2-ESS1-1", 
+                        description: "Use information from several sources to provide evidence that Earth events can occur quickly or very slowly.",
+                        connection: "Students observe rapid sediment sorting in laboratory experiments while connecting to the slow, long-term processes described in the 'Adventures of a Rock' story."
+                    },
+                    {
+                        code: "4-ESS1-1",
+                        description: "Identify evidence from patterns in rock formations and fossils in rock layers to support an explanation for changes in a landscape over time.",
+                        connection: "Students learn how sediment sorting patterns in rock formations provide evidence for ancient water flow conditions and landscape changes over geological time."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model how the hydrosphere (moving water) interacts with the geosphere (sediments) to sort and transport weathered rock materials."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define criteria for testing different water energy levels and design systematic experiments to investigate sediment sorting under various conditions."
+                    },
+                    {
+                        code: "K-ESS2-1",
+                        description: "Use and share observations of local weather conditions to describe patterns over time.",
+                        connection: "Students observe and document patterns in sediment behavior under different energy conditions, connecting to how natural water flow patterns affect landscape formation."
+                    }
+                ]
+            },
+            california: {
+                title: "California Science Standards",
+                standards: [
+                    {
+                        code: "6.2.d",
+                        description: "Students know earthquakes, volcanic eruptions, landslides, and floods change human and wildlife habitats.",
+                        connection: "Students understand how water flow events (floods) transport and sort sediments, changing river and coastal habitats through sediment deposition patterns."
+                    },
+                    {
+                        code: "6.1.f",
+                        description: "Students know how to explain the properties of rocks and minerals based on the physical and chemical conditions in which they formed, including plate tectonic processes.",
+                        connection: "Students learn how sedimentary rock properties (grain size, sorting) reflect the water energy conditions under which the original sediments were deposited."
+                    },
+                    {
+                        code: "Investigation & Experimentation 6.7.a",
+                        description: "Develop a hypothesis.",
+                        connection: "Students develop hypotheses about how different water energy levels will affect sediment transport and sorting before conducting systematic experiments."
+                    },
+                    {
+                        code: "Investigation & Experimentation 6.7.c",
+                        description: "Construct appropriate graphs from data and develop qualitative statements about the relationships between variables.",
+                        connection: "Students organize sediment sorting data and develop qualitative relationships between water energy, particle size, and transport distance."
+                    },
+                    {
+                        code: "Investigation & Experimentation 6.7.d",
+                        description: "Communicate the steps and results from an investigation in written reports and verbal presentations.",
+                        connection: "Students document experimental procedures and results through systematic field journal documentation and connect findings to geological processes."
+                    }
+                ]
+            },
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                standards: [
+                    {
+                        code: "6.10.A",
+                        description: "Build a model to illustrate how the compositional and mechanical layers of Earth affect the development of surface features.",
+                        connection: "Students model how surface processes (water flow and sediment transport) create the sorted sedimentary deposits that form Earth's surface features."
+                    },
+                    {
+                        code: "6.8.B",
+                        description: "Identify and describe the changes in position, direction, and speed of an object when acted upon by unbalanced forces.",
+                        connection: "Students observe how water flow forces affect sediment particle motion, causing changes in position and speed based on particle size and water energy."
+                    },
+                    {
+                        code: "6.8.A",
+                        description: "Compare and contrast potential and kinetic energy.",
+                        connection: "Students observe how kinetic energy of moving water determines its ability to transport different sizes of sediment particles in sorting experiments."
+                    },
+                    {
+                        code: "6.2.A",
+                        description: "Plan and implement comparative and descriptive investigations by making observations and asking well-defined questions.",
+                        connection: "Students plan comparative experiments testing different water energy levels and make systematic observations about sediment sorting patterns."
+                    },
+                    {
+                        code: "6.2.E",
+                        description: "Analyze data to formulate reasonable explanations, communicate valid conclusions supported by the data, and predict trends.",
+                        connection: "Students analyze sorting patterns to explain natural sediment distribution and predict where different particle sizes will be found in river systems."
+                    }
+                ]
+            },
+            florida: {
+                title: "Florida Standards",
+                standards: [
+                    {
+                        code: "SC.6.E.6.1",
+                        description: "Describe and give examples of ways in which Earth's surface is built up and torn down by physical and chemical weathering, erosion, and deposition.",
+                        connection: "Students observe how water erosion transports weathered materials and how deposition creates sorted sedimentary deposits that build up Earth's surface."
+                    },
+                    {
+                        code: "SC.6.E.6.2",
+                        description: "Recognize that there are a variety of different landforms on Earth's surface as a result of the processes that shape Earth's surface.",
+                        connection: "Students learn how sediment sorting processes create different landforms (deltas, beaches, alluvial fans) based on water energy and transport conditions."
+                    },
+                    {
+                        code: "SC.6.N.1.1",
+                        description: "Define a problem from the sixth grade curriculum, use appropriate reference materials to support scientific understanding, plan and carry out scientific investigation of various types.",
+                        connection: "Students define sediment sorting problems, research water transport principles, and carry out systematic investigations of particle sorting under different conditions."
+                    },
+                    {
+                        code: "SC.6.N.1.3",
+                        description: "Explain the difference between an experiment and other types of scientific investigation, and explain the relative benefits and limitations of each.",
+                        connection: "Students conduct controlled sorting experiments while understanding the benefits and limitations of laboratory modeling vs. real-world river systems."
+                    },
+                    {
+                        code: "SC.6.N.3.4",
+                        description: "Identify the role of models in the context of the sixth and seventh grade science benchmarks.",
+                        connection: "Physical sediment sorting models help students understand large-scale river and coastal processes that operate over vast time and space scales."
+                    }
+                ]
+            },
+            new_york: {
+                title: "New York State Learning Standards",
+                standards: [
+                    {
+                        code: "MS-ESS2-1",
+                        description: "Develop a model to describe the cycling of Earth's materials and the flow of energy that drives this process.",
+                        connection: "Students model how water energy drives the cycling and sorting of sedimentary materials from weathering through transport to deposition."
+                    },
+                    {
+                        code: "2-ESS1-1",
+                        description: "Use information from several sources to provide evidence that Earth events can occur quickly or very slowly.",
+                        connection: "Students observe rapid laboratory sorting while connecting to slow geological processes described in storytelling, demonstrating multiple timescales."
+                    },
+                    {
+                        code: "4-ESS1-1",
+                        description: "Identify evidence from patterns in rock formations and fossils in rock layers to support an explanation for changes in a landscape over time.",
+                        connection: "Students learn how sorting patterns in sedimentary rocks provide evidence for ancient water flow conditions and landscape evolution."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model interactions between hydrosphere (water flow) and geosphere (sediments) that create sorted deposits and landscape features."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define criteria for systematic sediment sorting investigations and work within material and time constraints for controlled experimentation."
+                    }
+                ]
+            },
+            pennsylvania: {
+                title: "Pennsylvania Academic Standards",
+                standards: [
+                    {
+                        code: "3.5.6.A",
+                        description: "Describe Earth's different layers and their interactions with each other.",
+                        connection: "Students observe how surface processes sort and transport materials from Earth's crust, demonstrating interactions between different Earth system components."
+                    },
+                    {
+                        code: "3.5.7.D",
+                        description: "Explain how the rock cycle is affected by the hydrosphere, atmosphere, and biosphere.",
+                        connection: "Students observe how hydrosphere (water flow) affects rock cycle processes by sorting and transporting sediments that become sedimentary rocks."
+                    },
+                    {
+                        code: "3.2.6.A",
+                        description: "Apply knowledge of models to make predictions, draw inferences or explain technological concepts.",
+                        connection: "Students use sediment sorting models to predict natural sorting patterns and explain technological applications in mining and construction."
+                    },
+                    {
+                        code: "3.1.7.A",
+                        description: "Explain the parts of a simple experimental design and identify variables.",
+                        connection: "Students design controlled sorting experiments with clear variables (water energy, particle size, transport distance) and systematic procedures."
+                    },
+                    {
+                        code: "3.1.7.C",
+                        description: "Identify and use the elements of scientific inquiry to solve problems.",
+                        connection: "Complete scientific inquiry from hypothesis formation through systematic testing to geological interpretation and real-world application."
+                    }
+                ]
+            },
+            illinois: {
+                title: "Illinois Learning Standards",
+                standards: [
+                    {
+                        code: "MS-ESS2-1",
+                        description: "Develop a model to describe the cycling of Earth's materials and energy flow.",
+                        connection: "Students model the cycling of weathered materials through transport and sorting processes driven by water energy in Earth's surface systems."
+                    },
+                    {
+                        code: "2-ESS1-1",
+                        description: "Use information from several sources to provide evidence that Earth events can occur quickly or very slowly.",
+                        connection: "Students observe rapid laboratory sorting processes while connecting to slow geological sorting described in narrative storytelling over millions of years."
+                    },
+                    {
+                        code: "4-ESS1-1",
+                        description: "Identify evidence from patterns in rock formations and fossils in rock layers to support an explanation for changes in landscape over time.",
+                        connection: "Students learn how sediment sorting patterns preserved in rock formations provide evidence for ancient water flow conditions and landscape changes."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model how moving water (hydrosphere) interacts with weathered rock materials (geosphere) to create sorted sedimentary deposits."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define criteria and constraints of a design problem to ensure successful solution.",
+                        connection: "Students define systematic criteria for sediment sorting investigations while working within experimental constraints for controlled testing."
+                    }
+                ]
+            },
+            ohio: {
+                title: "Ohio Learning Standards",
+                standards: [
+                    {
+                        code: "6.ESS.4",
+                        description: "Soil is unconsolidated material that contains nutrient matter and weathered rock.",
+                        connection: "Students observe how weathered rock materials are sorted by size during transport, connecting to how different soil textures form in different environments."
+                    },
+                    {
+                        code: "7.ESS.1", 
+                        description: "The hydrologic cycle illustrates the changing states of water as it moves through the lithosphere, biosphere, hydrosphere and atmosphere.",
+                        connection: "Students observe how moving water in the hydrologic cycle transports and sorts sediments, demonstrating water's role in shaping the lithosphere."
+                    },
+                    {
+                        code: "6.PS.4",
+                        description: "Changes of state are explained by a model of matter composed of atoms and/or molecules that are in motion.",
+                        connection: "Students observe how water molecules in motion (flowing water) interact with solid particles to create sorting based on size and density differences."
+                    },
+                    {
+                        code: "6.SIA.1",
+                        description: "Formulate testable questions and hypotheses based on observation or research.",
+                        connection: "Students formulate testable hypotheses about sediment sorting based on observations of natural systems and water energy principles."
+                    },
+                    {
+                        code: "6.SIA.3",
+                        description: "Design a scientific investigation.",
+                        connection: "Students design systematic sediment sorting investigations with appropriate controls, variables, and documentation procedures."
+                    }
+                ]
+            },
+            georgia: {
+                title: "Georgia Standards of Excellence",
+                standards: [
+                    {
+                        code: "S6E5.f",
+                        description: "Explain the impact of human activity on the erosion and deposition of sediment.",
+                        connection: "Students understand natural sediment sorting processes, providing context for how human activities can disrupt or accelerate erosion and deposition patterns."
+                    },
+                    {
+                        code: "S6E5.g",
+                        description: "Describe how fossils show evidence of the changing surface and climate of the Earth.",
+                        connection: "Students learn how sediment sorting patterns in fossil-bearing rocks provide evidence for ancient environmental conditions and climate changes."
+                    },
+                    {
+                        code: "S6E5.h",
+                        description: "Describe the processes that change rocks (rock cycle).",
+                        connection: "Students observe how sediment sorting during transport contributes to sedimentary rock formation, demonstrating key rock cycle processes."
+                    },
+                    {
+                        code: "S6E5.i",
+                        description: "Explain the effects of physical processes (plate tectonics, erosion, deposition, volcanic eruption, earthquake) on geological features including oceans.",
+                        connection: "Students directly observe erosion and deposition processes through sediment sorting, connecting to how these processes create geological features."
+                    },
+                    {
+                        code: "S6CS4",
+                        description: "Students will use tools and instruments for observing, measuring, and manipulating scientific equipment and materials.",
+                        connection: "Students use containers, measurement tools, and observation techniques for systematic investigation and documentation of sediment sorting patterns."
+                    }
+                ]
+            },
+            north_carolina: {
+                title: "North Carolina Essential Standards",
+                standards: [
+                    {
+                        code: "6.E.2.3",
+                        description: "Explain how natural actions such as weathering, erosion (wind, water and gravity), and soil formation affect Earth's surface.",
+                        connection: "Students observe how water erosion transports and sorts weathered materials, demonstrating how these processes continuously reshape Earth's surface."
+                    },
+                    {
+                        code: "6.E.2.4",
+                        description: "Conclude that the good health of humans requires monitoring the lithosphere, hydrosphere and atmosphere.",
+                        connection: "Understanding sediment transport helps students recognize how monitoring water quality and sediment loading affects human and ecosystem health."
+                    },
+                    {
+                        code: "6.P.3.1",
+                        description: "Illustrate the transfer of heat energy from warmer objects to cooler objects by conduction, convection and radiation and the effects that may result.",
+                        connection: "Students observe how energy transfer through water motion (convection) drives sediment sorting and transport processes in their experiments."
+                    },
+                    {
+                        code: "6.P.1.2",
+                        description: "Explain the relationship among visible light, the electromagnetic spectrum, and sight.",
+                        connection: "Students use observational skills and visual analysis to identify sorting patterns and document sediment behavior during transport experiments."
+                    },
+                    {
+                        code: "6.L.2.3",
+                        description: "Summarize how the abiotic factors (such as temperature, water, sunlight, and soil quality) of biomes affect the ability of organisms to grow, survive and reproduce.",
+                        connection: "Understanding sediment sorting helps explain how water flow affects soil quality and habitat conditions for organisms in different environments."
+                    }
+                ]
+            },
+            michigan: {
+                title: "Michigan Science Standards",
+                standards: [
+                    {
+                        code: "MS-ESS2-1",
+                        description: "Develop a model to describe the cycling of Earth's materials and energy flow.",
+                        connection: "Students model how water energy drives the cycling of weathered materials through transport and sorting processes in Earth's surface systems."
+                    },
+                    {
+                        code: "2-ESS1-1",
+                        description: "Use information from several sources to provide evidence that Earth events can occur quickly or very slowly.",
+                        connection: "Students observe rapid sorting in laboratory experiments while connecting to slow geological processes through storytelling, demonstrating multiple timescales."
+                    },
+                    {
+                        code: "4-ESS1-1",
+                        description: "Identify evidence from patterns in rock formations and fossils in rock layers to support an explanation for changes in landscape over time.",
+                        connection: "Students learn how sorting patterns in sedimentary rocks provide evidence for ancient water flow conditions and long-term landscape evolution."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model interactions between hydrosphere (water flow) and geosphere (sediments) that create sorted deposits and landscape features."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define criteria for systematic sediment sorting investigations and work within experimental constraints to conduct controlled scientific testing."
+                    }
+                ]
+            }
+        };
+
+        document.getElementById('stateSelector').addEventListener('change', function() {
+            const selectedState = this.value;
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            if (selectedState === '') {
+                displayDiv.innerHTML = '<div class="loading">Select a state or region above to view aligned standards</div>';
+                return;
+            }
+            
+            const stateData = standardsData[selectedState];
+            if (stateData) {
+                let html = `<div class="standards-title">${stateData.title}</div>`;
+                
+                stateData.standards.forEach(standard => {
+                    html += `
+                        <div class="standard-item">
+                            <div class="standard-code">${standard.code}</div>
+                            <div class="standard-description">${standard.description}</div>
+                            <div class="activity-connection"><strong>Activity Connection:</strong> ${standard.connection}</div>
+                        </div>
+                    `;
+                });
+                
+                displayDiv.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>
